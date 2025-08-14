@@ -5,6 +5,11 @@ import PropertiesView from "@/components/PropertiesView";
 import TransactionsView from "@/components/TransactionsView";
 import ReportsView from "@/components/ReportsView";
 import SmartMatchingView from "@/components/SmartMatchingView";
+import LandlordsView from "@/components/LandlordsView";
+import TenantsView from "@/components/TenantsView";
+import TenanciesView from "@/components/TenanciesView";
+import SettingsView from "@/components/SettingsView";
+import BulkUploadView from "@/components/BulkUploadView";
 
 const Index = () => {
   const [currentPage, setCurrentPage] = useState("dashboard");
@@ -22,15 +27,15 @@ const Index = () => {
       case "matching":
         return <SmartMatchingView />;
       case "landlords":
-        return <div className="p-6"><h1 className="text-3xl font-bold">Landlords</h1><p className="text-muted-foreground">Landlord management coming soon...</p></div>;
+        return <LandlordsView />;
       case "tenants":
-        return <div className="p-6"><h1 className="text-3xl font-bold">Tenants</h1><p className="text-muted-foreground">Tenant management coming soon...</p></div>;
+        return <TenantsView />;
       case "tenancies":
-        return <div className="p-6"><h1 className="text-3xl font-bold">Tenancies</h1><p className="text-muted-foreground">Tenancy management coming soon...</p></div>;
+        return <TenanciesView />;
       case "bulk-upload":
-        return <div className="p-6"><h1 className="text-3xl font-bold">Bulk Upload</h1><p className="text-muted-foreground">Bulk upload facility coming soon...</p></div>;
+        return <BulkUploadView />;
       case "settings":
-        return <div className="p-6"><h1 className="text-3xl font-bold">Settings</h1><p className="text-muted-foreground">App settings coming soon...</p></div>;
+        return <SettingsView />;
       default:
         return <Dashboard />;
     }
@@ -39,7 +44,7 @@ const Index = () => {
   return (
     <div className="min-h-screen bg-background flex">
       <Navigation currentPage={currentPage} onPageChange={setCurrentPage} />
-      <main className="flex-1 p-6">
+      <main className="flex-1 lg:p-6 pt-16 lg:pt-6">
         {renderCurrentPage()}
       </main>
     </div>

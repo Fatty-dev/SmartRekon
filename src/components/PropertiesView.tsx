@@ -2,7 +2,8 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Input } from "@/components/ui/input";
-import { Home, MapPin, Users, DollarSign, Settings, Plus } from "lucide-react";
+import { Home, MapPin, Users, DollarSign, Settings } from "lucide-react";
+import PropertyForm from "./PropertyForm";
 
 const PropertiesView = () => {
   const properties = [
@@ -67,10 +68,7 @@ const PropertiesView = () => {
           <h1 className="text-3xl font-bold mb-2">Properties</h1>
           <p className="text-muted-foreground">Manage your property portfolio</p>
         </div>
-        <Button className="gap-2">
-          <Plus className="h-4 w-4" />
-          Add Property
-        </Button>
+        <PropertyForm />
       </div>
 
       <div className="flex gap-4 mb-6">
